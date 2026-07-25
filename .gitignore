@@ -1,0 +1,14 @@
+# Uploaded medicine images
+uploads/*
+!uploads/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment / IDE files
+.vscode/
+.idea/
+*.log
+*.tmp

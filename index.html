@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedHelp - Online Medicine Donation Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">MedHelp</h1>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#donate">Donate Medicine</a></li>
+                    <li><a href="#donations">View Donations</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Donate Unused Medicines to NGOs</h2>
+                <p>Help those in need by donating your unused medicines. Your contribution can save lives.</p>
+                <button class="cta-button" onclick="scrollToSection('donate')">Start Donating</button>
+            </div>
+        </section>
+
+        <section id="donate" class="donation-form-section">
+            <div class="container">
+                <h2>Donate Medicine</h2>
+                <form id="medicineDonationForm" class="donation-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="donorName">Your Name *</label>
+                        <input type="text" id="donorName" name="donorName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorEmail">Email Address *</label>
+                        <input type="email" id="donorEmail" name="donorEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorPhone">Phone Number *</label>
+                        <input type="tel" id="donorPhone" name="donorPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicineName">Medicine Name *</label>
+                        <input type="text" id="medicineName" name="medicineName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicineType">Medicine Type *</label>
+                        <select id="medicineType" name="medicineType" required>
+                            <option value="">Select Type</option>
+                            <option value="tablet">Tablet</option>
+                            <option value="capsule">Capsule</option>
+                            <option value="syrup">Syrup</option>
+                            <option value="injection">Injection</option>
+                            <option value="ointment">Ointment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity *</label>
+                        <input type="number" id="quantity" name="quantity" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date *</label>
+                        <input type="date" id="expiryDate" name="expiryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer</label>
+                        <input type="text" id="manufacturer" name="manufacturer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicinePhoto">Medicine Photo *</label>
+                        <input type="file" id="medicinePhoto" name="medicinePhoto" accept="image/*" required>
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Additional Description</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Please provide any additional information about the medicine (e.g., dosage, storage conditions, etc.)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pickupAddress">Pickup Address *</label>
+                        <textarea id="pickupAddress" name="pickupAddress" rows="3" required placeholder="Enter your complete address for medicine pickup"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Submit Donation</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="donations" class="donations-list">
+            <div class="container">
+                <h2>Recent Medicine Donations</h2>
+                <div class="donations-grid" id="donationsGrid">
+                    <!-- Donations will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MedHelp. Making healthcare accessible to all.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
